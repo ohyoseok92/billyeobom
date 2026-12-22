@@ -1,0 +1,19 @@
+{
+  "name": "billyeobom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test qa/core.test.mjs",
+    "test:ui": "node qa/ui.mjs",
+    "refresh": "node refresh.mjs",
+    "demo": "node qa/demo.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

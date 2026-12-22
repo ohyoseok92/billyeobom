@@ -1,0 +1,10 @@
+node_modules/
+qa/out/
+*.mp4
+*.tmp
+.env*
+*.key
+*.dpapi
+*.log
+*.cmd
+*.ps1
