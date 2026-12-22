@@ -1,13 +1,15 @@
 import {play,filter,lookup,memo} from './play.js';
 const $=q=>document.querySelector(q);
 const input=$('input'),type=$('#type'),rows=$('#rows'),saved=$('#saved'),title=$('#title'),hint=$('#hint'),actions=$('#actions');
-let picks=[],list=new Set(),view=false,temporary=false,q='';
+let week='',picks=[],list=new Set(),view=false,temporary=false,q='';
 const entry='billyeobom-v2';
 try{
  const stored=JSON.parse(localStorage.getItem(entry)||'[]');
  list=new Set(play.filter(p=>stored.includes(p.id)).map(p=>p.id));
 }catch{temporary=true}
 for(const p of play)type.add(new Option(p.type,p.type));
+const pagePlay=play.find(p=>p.id===document.body.dataset.play);
+if(pagePlay)type.value=pagePlay.type;
 function el(tag,txt){const node=document.createElement(tag);node.textContent=txt;return node}
 function searchLink(word){
  const a=el('a',word+' 검색 ↗');a.href=lookup(word);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','서울장난감도서관에서 '+word+' 검색 (새 탭)');return a;
@@ -22,8 +24,15 @@ function item(p){
  const card=$('template').content.firstElementChild.cloneNode(true);
  const get=selector=>card.querySelector(selector);
  const match=picks.find(x=>x.id===p.id);
- get('small').textContent=match?match.name+' · AI 언급 '+match.rank+'위  /  '+p.type:'놀이 제안  /  '+p.type;
- get('h3').textContent=p.title;get('p').textContent=p.how;
+ const info=get('small');
+ if(match){
+  const source=el('a',match.name+' · AI 언급 '+match.rank+'위');
+  source.href=$('.suggest a').href;source.target='_blank';source.rel='noopener noreferrer';
+  source.setAttribute('aria-label',source.textContent+' · GenRank.com 기준 순위 보기 (새 탭)');
+  info.append(source,' · '+week+' 주 / '+p.type);
+ }else info.textContent='놀이 제안 / '+p.type;
+ const more=el('a',p.title);more.href='./play-'+p.id+'.html#results';
+ get('h3').append(more);get('p').textContent=p.how;
  get('.art').classList.add(p.icon);
  const terms=get('.terms');terms.append(searchLink(p.word),searchLink(p.alt));
  if(matchMedia('(max-width:720px)').matches)card.append(terms);
@@ -73,13 +82,14 @@ input.oninput=()=>find(input.value);
 type.onchange=()=>find(input.value);
 saved.onclick=()=>{view=!view;draw();title.focus();$('#results').scrollIntoView()};
 draw();
+const loading=setTimeout(()=>{$('#source').textContent='추천을 읽고 있어요 · 먼저 놀이를 찾아보세요.'},1500);
 try{
- const data=await fetch('./edition.json',{cache:'no-cache'}).then(r=>r.json());
- if(!Array.isArray(data.picks)||!data.week)throw Error();
- picks=data.picks;
+ const data=await fetch('./edition.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)}).then(r=>r.json());
+ if(!Array.isArray(data.picks)||!data.picks.length||!/^\d{4}-\d\d-\d\d$/.test(data.week)||data.picks.some(x=>!x||!play.some(p=>p.id===x.id)||typeof x.name!=='string'||!Number.isInteger(x.rank)))throw Error();
+ week=data.week;picks=data.picks;
  $('#source').textContent=(data.source==='backup'?'저장본 · ':'')+data.week+' 주';
  for(const pick of picks.slice(0,5)){
   const btn=el('button',pick.name);btn.onclick=()=>{type.value='';find(pick.name);title.focus();$('#results').scrollIntoView()};$('#brands').append(btn);
  }
-}catch{$('#source').textContent='순위 연결 실패 · 놀이 검색 가능'}
+}catch{$('#source').textContent='추천을 읽지 못했어요. 놀이를 검색하거나 새로고침해 주세요.'}finally{clearTimeout(loading)}
 draw();

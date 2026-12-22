@@ -57,7 +57,7 @@ try{
   }
  };
  await subtitle('아이가 갖고 싶어 하는 장난감, 사기 전에 빌려볼까요?');await frame(40);
- await subtitle('GenRank에서 AI가 자주 언급한 이름을 골라요.');await tap(p.locator('#brands button').first());await point(866,75,6);await frame(35);
+ await subtitle('GenRank.com API에서 가져온 추천을 골라요.');await tap(p.locator('#brands button').first());await point(866,75,6);await frame(35);
  await subtitle('제품을 고르기 전에 아이와 무엇을 해 볼지 살펴보세요.');await frame(37);
  await subtitle('도서관에서 찾기 쉽게 검색어를 두 개씩 준비했어요.');
  const terms=p.locator('.terms a');

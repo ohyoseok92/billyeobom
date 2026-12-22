@@ -8,9 +8,10 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test qa/core.test.mjs",
+    "test": "node --test qa/core.test.mjs qa/edition.test.mjs",
     "test:ui": "node qa/ui.mjs",
-    "refresh": "node refresh.mjs",
+    "build": "node build.mjs",
+    "refresh": "node refresh.mjs && node build.mjs",
     "demo": "node qa/demo.mjs"
   },
   "devDependencies": {

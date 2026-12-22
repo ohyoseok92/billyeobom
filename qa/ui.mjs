@@ -26,7 +26,7 @@ try{
   const first=await p.locator('#brands button').first().innerText();
   await p.locator('#brands button').first().click();
   assert((await p.locator('article small').first().innerText()).includes(first));
-  assert((await p.locator('article a').first().getAttribute('href')).startsWith('https://seoultoy.or.kr/renew/search/toy.php?'));
+  assert((await p.locator('.terms a').first().getAttribute('href')).startsWith('https://seoultoy.or.kr/renew/search/toy.php?'));
   await fit();await p.locator('.heart').first().click();
   await p.reload();await p.waitForSelector('#brands button',{timeout:5000});await p.locator('#saved').click();
   assert.equal(await p.locator('article').count(),1);
@@ -36,6 +36,12 @@ try{
   await p.locator('input').fill('가'.repeat(64));assert.equal(await p.locator('article').count(),0);
   await fit();await p.locator('input').fill('');await p.locator('select').selectOption('균형');
   assert.equal(await p.locator('article').count(),1);assert.deepEqual(errors,[]);
+  await p.locator('article h3 a').first().click();
+  await p.waitForSelector('#brands button',{timeout:5000});
+  assert.equal(await p.locator('article').count(),1);
+  assert.equal(await p.locator('#type').inputValue(),'균형');
+  assert.equal(await p.locator('article small a').getAttribute('href'),'https://www.genrank.com/ko-kr/c/products-baby-toys');
+  await fit();await p.screenshot({path:'qa/out/detail-'+width+'.png'});
   console.log(width,'OK');await p.close();
  }
 }finally{await browser.close();s.close()}

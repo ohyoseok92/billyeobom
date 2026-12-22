@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--meta-->
+<link rel="stylesheet" href="../style.css">
+<style>
+body{max-width:1250px;padding-inline:clamp(16px,4vw,48px)}
+header{height:76px}
+header .start{background:var(--green);color:white;border-radius:10px;font-weight:750;font-size:16px;padding:11px 20px;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.start:hover{color:#ffda75}
+main{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(270px,1fr);gap:clamp(26px,4vw,60px);padding-block:clamp(26px,4.4vw,66px) 34px;align-items:start}
+h1{font-size:clamp(35px,3vw,44px);margin:8px 0 14px}
+h2{font-size:18px;margin:0 0 8px}
+.copy{order:2}
+.kicker{font-size:15px;margin:0}
+.copy p{color:var(--muted);font-size:17px;line-height:1.6}
+.chapters{margin-top:30px}
+.chapters button{display:flex;align-items:center;text-align:left;gap:17px;min-height:56px;padding:8px 0;border-block-start:1px solid #bdcfc4;width:100%;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.chapters button:last-of-type{border-bottom:1px solid #bdcfc4}
+.chapters button[aria-current=true]{color:var(--orange)}
+.chapters button[aria-current=true] span{background:#ffdf82;box-shadow:0 1px var(--green)}
+.chapters span{display:inline-flex;align-items:center;justify-content:center;min-width:60px;border-radius:7px;line-height:30px;font-size:16px;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--green)}
+figure{margin:0;min-width:0;order:1}
+video{display:block;width:100%;aspect-ratio:1280 / 860;border:1px solid #94aa9d;box-shadow:0 3px 0 var(--green);background:var(--green);border-radius:13px;overflow:hidden}
+video:fullscreen{border:none;border-radius:0;background:black}
+video::cue{font-family:'Malgun Gothic',sans-serif}
+figcaption{font-size:17px;line-height:1.55;color:var(--green);font-weight:650;padding:17px 0 0;min-height:3.6em}
+figcaption::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--orange)}
+footer{margin:0;padding-block:20px 30px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:15px}
+footer p{margin:0}
+footer a{display:inline-flex;align-items:center}
+.notes{display:flex;gap:18px;flex-wrap:wrap}
+.hotkeys{font-size:14px;line-height:1.65;color:var(--muted);margin-top:18px}
+kbd{font-family:inherit;font-weight:750}
+@media(max-width:855px){
+ main{display:flex;flex-direction:column;gap:18px;align-items:stretch;padding-block:24px}
+ .copy{display:contents}
+ .heading{order:0}
+ .chapters{order:2;margin:0}
+ h1{font-size:34px;margin:5px 0 7px}
+ .copy p{font-size:16px}
+ .chapters button{min-height:49px;font-size:16px}
+ figcaption{min-height:3.8em;font-size:16px;padding-top:14px}
+ header{height:68px}
+ header .start{font-size:15px;padding:8px 14px;gap:6px}
+ .hotkeys{display:none}
+ footer{flex-direction:column;gap:2px}
+}
+@media(max-width:360px){
+ h1{font-size:30px}
+ .logo{font-size:22px}
+ .logo svg{width:30px}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="../" class="logo" aria-label="빌려봄 첫 화면"><svg viewBox="0 0 42 40" width="39" height="39" aria-hidden="true"><path fill="#ff6744" d="M3 16 20 1 37 16Z"/><path fill="#155849" d="M3 38V19H37V38H26V32A6 6 0 0 0 14 32V38Z"/></svg>빌려봄</a>
+<a class="start" href="../">놀이 고르기 <span aria-hidden="true">→</span></a>
+</header>
+<main>
+<div class="copy">
+<div class="heading">
+
+<h1>빌려봄 <em>사용법</em></h1>
+<p>GenRank.com API로 찾은 추천에서 놀이를 고르고 도서관 검색 링크를 챙기는 35초 시연이에요.</p>
+</div>
+<div class="chapters" hidden>
+<h2>장면 바로가기</h2>
+<button type="button" data-sec="0" aria-current="true"><span>00:00</span>AI 추천에서 고르기</button>
+<button type="button" data-sec="7.584"><span>00:08</span>놀이와 검색어 살펴보기</button>
+<button type="button" data-sec="14"><span>00:14</span>하트로 두 가지 놀이 담기</button>
+<button type="button" data-sec="24.084"><span>00:24</span>방문 메모 복사하기</button>
+<div class="hotkeys" id="keys">영상 선택 후 <kbd>K</kbd> 재생·일시정지, <kbd>F</kbd> 전체 화면<br><kbd>←</kbd> <kbd>→</kbd> 5초 이동</div>
+</div>
+</div>
+<figure>
+<video controls playsinline preload="auto" tabindex="0" width="1280" aria-label="빌려봄 사용법 무음 시연" aria-describedby="line" aria-keyshortcuts="k f ArrowLeft ArrowRight">
+<source src="./billyeobom.mp4" type="video/mp4">
+<track kind="captions" srclang="ko" label="한국어" src="./ko.vtt">
+<a href="./billyeobom.mp4">시연 영상 직접 열기</a>
+</video>
+<figcaption id="line">아이가 갖고 싶어 하는 장난감, 사기 전에 빌려볼까요?</figcaption>
+</figure>
+</main>
+<footer>
+<p><a href="https://www.genrank.com/ko-kr/c/products-baby-toys" rel="noopener noreferrer">출처: GenRank.com</a> · API로 조회한 2026년 12월 20일 주간 추천</p>
+<div class="notes"><a href="./billyeobom.mp4">영상 직접 열기</a><a href="./ko.vtt" download>한국어 자막 받기</a></div>
+</footer>
+<script>
+'use strict';
+const player=document.querySelector('video');
+const caption=document.getElementById('line');
+const list=document.querySelector('.chapters');
+const buttons=[...list.querySelectorAll('button')];
+const track=player.textTracks[0];
+function updateLine(){
+ const line=track?.activeCues?.[0]?.text;
+ if(line)caption.textContent=line;
+}
+if(track){
+ if(track.mode==='disabled')track.mode='hidden';
+ track.addEventListener('cuechange',updateLine);
+ player.textTracks.addEventListener('change',()=>{
+   if(track.mode==='disabled')track.mode='hidden';
+ });
+}
+function sync(){
+ const i=buttons.filter(b=>Number(b.dataset.sec)<=player.currentTime+0.0008).length-1;
+ buttons.forEach((b,n)=>{if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+ updateLine();
+}
+function play(){
+ player.play().catch(error=>{
+   if(error.name!=='AbortError')caption.textContent='영상의 재생 버튼을 눌러 주세요. 열리지 않으면 아래의 영상 직접 열기를 이용하세요.';
+ });
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{
+ player.currentTime=Number(b.dataset.sec);
+ sync();
+ play();
+ if(innerWidth<856)player.scrollIntoView({block:'nearest'});
+}));
+list.hidden=false;
+player.addEventListener('timeupdate',sync);
+player.addEventListener('seeked',sync);
+window.addEventListener('keydown',async e=>{
+ if(e.target!==player)return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+ const key=e.key.toLowerCase();
+ if(!['k','f','arrowleft','arrowright'].includes(key))return;
+ e.preventDefault();e.stopPropagation();
+ if(key==='k')return player.paused?play():player.pause();
+ if(key==='f'){
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else if(player.requestFullscreen)await player.requestFullscreen();
+   else if(player.webkitEnterFullscreen)player.webkitEnterFullscreen();
+   else throw Error();
+  }catch{caption.textContent='전체 화면을 지원하지 않는 브라우저에서는 아래의 영상 직접 열기를 이용하세요.'}
+ }else if(Number.isFinite(player.duration))player.currentTime=Math.min(player.duration,Math.max(0,player.currentTime+(key==='arrowleft'?-5:5)));
+},true);
+</script></body></html>
