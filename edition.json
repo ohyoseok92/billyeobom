@@ -1,0 +1,45 @@
+{
+  "week": "2026-12-20",
+  "picks": [
+    {
+      "id": "build",
+      "name": "레고",
+      "rank": 1
+    },
+    {
+      "id": "read",
+      "name": "튤립 사운드북",
+      "rank": 2
+    },
+    {
+      "id": "sound",
+      "name": "피셔프라이스",
+      "rank": 3
+    },
+    {
+      "id": "sort",
+      "name": "플랜토이즈",
+      "rank": 4
+    },
+    {
+      "id": "pretend",
+      "name": "하페",
+      "rank": 5
+    },
+    {
+      "id": "balance",
+      "name": "그림스",
+      "rank": 9
+    },
+    {
+      "id": "rail",
+      "name": "브리오",
+      "rank": 13
+    },
+    {
+      "id": "wheel",
+      "name": "헬로카봇",
+      "rank": 25
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280">
+<defs>
+<g id="wheel"><circle r="32" fill="#114d43"/><circle r="22" fill="#f8cf61"/><circle r="9" fill="#f8f6e8"/><circle r="4" fill="#ea5737"/></g>
+<pattern id="stripe" width="11" height="9" patternTransform="rotate(-25)" patternUnits="userSpaceOnUse"><path stroke="#156858" stroke-width="3" d="M0 0V10"/></pattern>
+</defs>
+<ellipse cx="273" cy="245" rx="234" ry="9" fill="#dfd9c5"/>
+<g fill="none" stroke="#134d43" stroke-width="4"><path d="M236 193H330M9 241H530"/><path d="M453 62v27M440 75h26M28 138h21M39 128v20" stroke-linecap="round"/></g>
+<path fill="#e85432" d="M143 179V77a5 5 0 0 1 5-5h91a5 5 0 0 1 5 5v102Z"/>
+<rect x="130" y="61" width="128" height="20" rx="7" fill="#154f44"/>
+<path d="M168 148v-33a26 26 0 0 1 52 0v33" fill="#fff8e9"/>
+<circle cx="194" cy="131" r="19" fill="#ffbf37"/><circle cx="183" cy="128" r="2.6"/><circle cx="195" cy="128" r="2.6"/>
+<path d="M185 134q4 6 9 0" stroke="#165044" fill="none" stroke-width="2"/>
+<path fill="#2775bb" d="M78 135l-6-41h43l-7 41Z"/><rect x="64" y="87" width="57" height="15" rx="6" fill="#144f44"/>
+<circle cx="93" cy="65" r="11" fill="#f7bd33"/><circle cx="66" cy="38" r="17" fill="#ffcc57"/><circle cx="108" cy="23" r="9" fill="#f9c449"/>
+<path d="M47 174v-16q0-35 35-35h71v59H47Z" fill="#ffbf37"/>
+<path d="M67 174h57v-39H83q-16 1-16 21Z" fill="url(#stripe)"/>
+<rect x="32" y="169" width="227" height="29" rx="8" fill="#2875b8"/>
+<path fill="#e85432" d="M36 197h41l-17 29H15Z"/>
+<use href="#wheel" x="90" y="209"/><use href="#wheel" x="205" y="209"/>
+<rect x="293" y="169" width="213" height="29" rx="8" fill="#efa72a"/>
+<path fill="#428b6c" d="M306 167V95h69v72Z"/><circle cx="340" cy="131" r="16" fill="#fff7e5"/>
+<path d="M293 95l47-63 48 63Z" fill="#2775bb"/><circle cx="412" cy="135" r="34" fill="#eb5738"/>
+<path fill="#ffca56" d="M449 169v-67h42v67Z"/>
+<use href="#wheel" x="345" y="209"/><use href="#wheel" x="460" y="209"/>
+<path d="m271 102 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#f1ab26"/>
+</svg>
