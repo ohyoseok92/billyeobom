@@ -71,7 +71,7 @@ kbd{font-family:inherit;font-weight:750}
 <h2>장면 바로가기</h2>
 <button type="button" data-sec="0" aria-current="true"><span>00:00</span>AI 추천에서 고르기</button>
 <button type="button" data-sec="7.584"><span>00:08</span>놀이와 검색어 살펴보기</button>
-<button type="button" data-sec="14"><span>00:14</span>하트로 두 가지 놀이 담기</button>
+<button type="button" data-sec="14.001"><span>00:14</span>하트로 두 가지 놀이 담기</button>
 <button type="button" data-sec="24.084"><span>00:24</span>방문 메모 복사하기</button>
 <div class="hotkeys" id="keys">영상 선택 후 <kbd>K</kbd> 재생·일시정지, <kbd>F</kbd> 전체 화면<br><kbd>←</kbd> <kbd>→</kbd> 5초 이동</div>
 </div>
@@ -97,8 +97,12 @@ const list=document.querySelector('.chapters');
 const buttons=[...list.querySelectorAll('button')];
 const track=player.textTracks[0];
 function updateLine(){
- const line=track?.activeCues?.[0]?.text;
- if(line)caption.textContent=line;
+ // At chapter boundaries activeCues can still describe the previous frame.
+ const cues=Array.from(track?.cues||[]);
+ const time=player.currentTime;
+ const cue=cues.find(c=>time>=c.startTime&&time<c.endTime);
+ if(cue)caption.textContent=cue.text;
+ else if(player.ended&&cues.length)caption.textContent=cues.at(-1).text;
 }
 if(track){
  if(track.mode==='disabled')track.mode='hidden';
@@ -124,6 +128,7 @@ buttons.forEach(b=>b.addEventListener('click',()=>{
  if(innerWidth<856)player.scrollIntoView({block:'nearest'});
 }));
 list.hidden=false;
+player.querySelector('track').addEventListener('load',updateLine);
 player.addEventListener('timeupdate',sync);
 player.addEventListener('seeked',sync);
 window.addEventListener('keydown',async e=>{

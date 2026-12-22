@@ -42,6 +42,20 @@ try{
   assert.equal(await p.locator('#type').inputValue(),'균형');
   assert.equal(await p.locator('article small a').getAttribute('href'),'https://www.genrank.com/ko-kr/c/products-baby-toys');
   await fit();await p.screenshot({path:'qa/out/detail-'+width+'.png'});
+  await p.goto(host+'/demo/');
+  await p.waitForFunction(()=>document.querySelector('video').textTracks[0].cues?.length===9);
+  const video=p.locator('video');
+  // Simulate a stale activeCues result on a chapter boundary after a network seek.
+  if(width===1360)await video.evaluate(v=>{
+   const track=v.textTracks[0];Object.defineProperty(track,'activeCues',{configurable:true,get:()=>[track.cues[3]]});
+  });
+  for(const [idx,sec,needle] of [[2,14,'해 보고 싶은'],[3,24.084,'두 놀이의'],[1,7.584,'제품을'],[0,0,'아이가']]){
+   await p.locator('[data-sec]').nth(idx).click();
+   await p.waitForFunction(start=>{const v=document.querySelector('video');return !v.seeking&&v.currentTime>start+.4&&v.currentTime<start+2},sec,{timeout:6000});
+   await video.evaluate(v=>v.pause());
+   assert((await p.locator('#line').innerText()).startsWith(needle),'Wrong caption at '+sec+' seconds');
+  }
+  await fit();assert.deepEqual(errors,[]);
   console.log(width,'OK');await p.close();
  }
 }finally{await browser.close();s.close()}
