@@ -26,7 +26,7 @@ em{font-style:normal;position:relative;white-space:nowrap}
 em:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:16%;background:#ffce54;border-radius:55%;z-index:-1;transform:rotate(-2deg)}
 .intro p{font-size:18px;margin-top:20px;color:var(--muted)}
 .intro img{width:51%;height:auto;animation:arrive .6s cubic-bezier(.2,.8,.3,1)}
-@keyframes arrive{from{transform:translateX(16px);clip-path:inset(0 0 0 2%)}to{transform:none;clip-path:inset(0)}}
+@keyframes arrive{from{transform:translateX(8px);clip-path:inset(0 0 0 2%)}to{transform:none;clip-path:inset(0)}}
 form{padding:8px 9px 8px 24px;gap:16px;background:#fffefa;border:2px solid var(--green);border-radius:16px;box-shadow:0 4px 1px var(--green)}
 input{min-width:0;flex:1;border:none;background:none;font-size:19px;caret-color:var(--orange)}
 input::placeholder{color:#597169}
